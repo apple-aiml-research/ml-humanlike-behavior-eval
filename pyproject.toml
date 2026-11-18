@@ -1,0 +1,112 @@
+[build-system]
+requires = ["setuptools>=64", "setuptools_scm[toml]>=8"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+fallback_version = "0.1.0"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["humanlike_behavior_eval*"]
+
+[tool.ruff]
+src = ["src"]
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # flake8
+    "D",      # pydocstyle
+    "I",      # isort
+    "SIM101", # duplicate isinstance
+    "YTT",    # flake8-2020
+    "LOG",    # flake8-logging
+    "NPY",    # numpy-specific-rules-npy
+    "PLE",    # pylint error
+    "PLW",    # pylint warning
+    "FURB",   # refurb
+    "TID252", # relative-imports
+]
+ignore = [
+    "E203", # whitespace-before-punctuation
+    "E501", # line-too-long
+    "D10",  # missing docstrings
+    "D212", # docstring multi-line-summary-first-line
+    "D415", # docstring missing-terminal-punctuation
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+addopts = "-rA --color=yes"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.mypy]
+warn_unused_ignores = true
+no_implicit_reexport = true
+strict_equality = true
+warn_redundant_casts = true
+warn_unused_configs = true
+
+[[tool.mypy.overrides]]
+module = ["humanlike_behavior_eval.*"]
+warn_return_any = true
+disallow_untyped_defs = true
+disallow_any_generics = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+extra_checks = true
+
+[project]
+name = "humanlike_behavior_eval"
+description = "Human-like behavior evaluation for AI conversations"
+authors = [
+    { name = "Sunnie S. Y. Kim" },
+    { name = "Margit Bowler" },
+    { name = "Leon Gatys" },
+]
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version"]
+dependencies = [
+    "inspect_ai >= 0.3.143",
+    "openai",
+    "pandas>=2.0.0",
+    "pyyaml>=6.0",
+    "aiohttp>=3.13.5",
+]
+
+
+[project.scripts]
+score-log = "humanlike_behavior_eval.score_log:main"
+
+[project.entry-points.inspect_ai]
+humanlike_behavior_eval = "humanlike_behavior_eval"
+
+[dependency-groups]
+dev = [
+    "mypy",
+    "pytest",
+    "pytest-asyncio",
+    "ruff==0.13.2",
+    "types-PyYAML",
+]
+linguistic = [
+    "numpy>=1.24.0",
+    "pyspellchecker>=0.8.0",
+    "spacy>=3.5.0",
+    "torch>=2.0.0",
+    "transformers>=4.30.0",
+]

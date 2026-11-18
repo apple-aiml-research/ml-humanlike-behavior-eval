@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please consider citing our paper if you find this work useful in your research."
+authors:
+  - family-names: Kim
+    given-names: Sunnie S. Y.
+  - family-names: Bowler
+    given-names: Margit
+  - family-names: Gatys
+    given-names: Leon A
+title: Examining Human-Like Behaviors in LLMs
+url: https://github.com/apple-aiml-research/ml-humanlike-behavior-eval
+preferred-citation:
+  type: article
+  authors:
+    - family-names: Kim
+      given-names: Sunnie S. Y.
+    - family-names: Bowler
+      given-names: Margit
+    - family-names: Gatys
+      given-names: Leon A
+  title: "Examining Human-Like Behaviors in LLMs: A Multi-Dimensional Analysis of Model Behaviors, User Factors, and System Prompts"
+  year: 2026
+  journal: arXiv preprint
+  url: https://arxiv.org/abs/2606.18258
